@@ -58,7 +58,7 @@ const translations={ru:{nav_features:"Возможности",nav_system:"Сис
 
 /* Public installation counter. It stays hidden until the Worker URL is configured. */
 (()=>{
- const API_BASE_URL="";
+ const API_BASE_URL="https://jarvis-install-counter.outmonlaws-jarvis.workers.dev";
  const panel=document.getElementById("install-counter");
  const value=document.getElementById("install-count");
  if(!API_BASE_URL||!panel||!value) return;
