@@ -63,32 +63,7 @@
         <article class="feature-card feature-large"><div class="feature-top"><span class="feature-icon">◉</span><span class="mono">01 / VOICE</span></div><h3 data-i18n="voice_title">Голосовое взаимодействие</h3><p data-i18n="voice_text">Общайтесь с ассистентом голосом и используйте поддерживаемые голосовые команды.</p><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
         <article class="feature-card"><div class="feature-top"><span class="feature-icon">⌁</span><span class="mono">02 / BROWSER</span></div><h3 data-i18n="browser_title">Управление браузером</h3><p data-i18n="browser_text">Работа с поддерживаемыми браузерами и поиском из единого интерфейса.</p><div class="browser-lines"><span></span><span></span><span></span></div></article>
         <article class="feature-card"><div class="feature-top"><span class="feature-icon">▦</span><span class="mono">03 / PLUGINS</span></div><h3 data-i18n="plugins_title">Система плагинов</h3><p data-i18n="plugins_text">Расширяемая архитектура для дополнительных возможностей. Выполнение плагинов ограничено защитными проверками.</p><div class="plugin-nodes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <details class="plugin-guide">
-            <summary data-i18n="plugin_guide_toggle">Инструкция по созданию плагина</summary>
-            <div class="plugin-guide-body">
-              <p data-i18n="plugin_guide_intro">Создайте два файла в одной папке. Плагин версии 1 использует Python и обрабатывает точные текстовые или голосовые команды.</p>
-              <ol>
-                <li data-i18n="plugin_step_manifest">Создайте manifest.json с ID, названием, версией, описанием и командами.</li>
-                <li data-i18n="plugin_step_code">В plugin.py реализуйте функцию handle(command), возвращающую текстовый ответ.</li>
-                <li data-i18n="plugin_step_pack">Поместите только manifest.json и plugin.py в корень ZIP-архива, затем переименуйте архив в .jarvisplugin.</li>
-                <li data-i18n="plugin_step_install">В J.A.R.V.I.S откройте «Управление плагинами», выберите файл и подтвердите установку.</li>
-              </ol>
-              <div class="plugin-code-label">manifest.json</div>
-              <pre><code>{
-  "id": "hello_world",
-  "name": "Hello World",
-  "version": "1.0.0",
-  "description": "Example command",
-  "entrypoint": "plugin.py",
-  "commands": ["скажи привет"],
-  "permissions": []
-}</code></pre>
-              <div class="plugin-code-label">plugin.py</div>
-              <pre><code>def handle(command: str) -&gt; str:
-    return "Привет!"</code></pre>
-              <p class="plugin-guide-note" data-i18n="plugin_guide_limits">Команды должны быть уникальными и не совпадать со встроенными. Разрешения, сетевой доступ и дополнительные зависимости пока не поддерживаются. Лимит архива — 4 МБ. Код запускается в изолированной среде Windows AppContainer; если защитные проверки не проходят, запуск блокируется.</p>
-            </div>
-          </details></article>
+          <a class="plugin-guide-link" href="plugin-guide.html"><span><b data-i18n="plugin_guide_toggle">Инструкция по созданию плагина</b><small data-i18n="plugin_guide_link_desc">Подробное руководство: структура, код, упаковка и установка</small></span><span aria-hidden="true">↗</span></a></article>
         <article class="feature-card feature-wide"><div class="feature-top"><span class="feature-icon">⌗</span><span class="mono">04 / CONTROL</span></div><h3 data-i18n="control_title">Настройки под ваш сценарий</h3><p data-i18n="control_text">Выбирайте доступные устройства ввода и параметры взаимодействия в настройках приложения.</p><div class="settings-preview"><span>INPUT DEVICE</span><b>Default microphone</b><span class="settings-check">✓</span></div></article>
       </div>
     </section>
