@@ -56,14 +56,24 @@ const translations={ru:{nav_features:"Возможности",nav_system:"Сис
  window.addEventListener("resize",resize,{passive:true});
 })();
 
-/* Public installation counter. It stays hidden until the Worker URL is configured. */
+/* Public installation counter: keep the section visible even if the API is temporarily unavailable. */
 (()=>{
  const API_BASE_URL="https://jarvis-install-counter.outmonlaws-jarvis.workers.dev";
  const panel=document.getElementById("install-counter");
  const value=document.getElementById("install-count");
- if(!API_BASE_URL||!panel||!value) return;
- fetch((API_BASE_URL.endsWith("/")?API_BASE_URL.slice(0,-1):API_BASE_URL)+"/count",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"})
-  .then(r=>{if(!r.ok)throw new Error("counter unavailable");return r.json()})
-  .then(data=>{if(!Number.isSafeInteger(data.count)||data.count<0)throw new Error("invalid counter response");value.textContent=new Intl.NumberFormat(document.documentElement.lang||"ru").format(data.count);panel.hidden=false})
-  .catch(()=>{panel.hidden=true});
+ const caption=panel?.querySelector(".counter-caption");
+ if(!panel||!value) return;
+ panel.hidden=false;
+ value.textContent="—";
+ const language=document.documentElement.lang==="en"?"en":"ru";
+ const unavailable={ru:"СЧЁТЧИК ВРЕМЕННО НЕДОСТУПЕН",en:"COUNTER TEMPORARILY UNAVAILABLE"};
+ if(caption) caption.textContent=unavailable[language];
+ fetch(API_BASE_URL.replace(/\/$/,"")+"/count",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"})
+  .then(response=>{if(!response.ok)throw new Error("counter unavailable");return response.json()})
+  .then(data=>{
+   if(!Number.isSafeInteger(data.count)||data.count<0)throw new Error("invalid counter response");
+   value.textContent=new Intl.NumberFormat(document.documentElement.lang||"ru").format(data.count);
+   if(caption)caption.textContent=translations[language].counter_caption;
+  })
+  .catch(error=>{console.warn("Installation counter unavailable:",error)});
 })();
