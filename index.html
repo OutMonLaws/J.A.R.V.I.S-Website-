@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="J.A.R.V.I.S. — персональный desktop-ассистент для Windows. Голосовое управление, инструменты и расширяемая архитектура.">
+  <title>J.A.R.V.I.S. — Your desktop, intelligently connected</title>
+  <link rel="icon" href="assets/jarvis-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="J.A.R.V.I.S. home">
+      <img src="assets/jarvis-mark.svg" alt="" width="34" height="34">
+      <span>J.A.R.V.I.S.<small>DESKTOP ASSISTANT</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#capabilities" data-i18n="nav_features">Возможности</a>
+      <a href="#architecture" data-i18n="nav_system">Система</a>
+      <a href="#security" data-i18n="nav_security">Безопасность</a>
+      <a href="#download" data-i18n="nav_download">Загрузка</a>
+    </nav>
+    <div class="top-actions">
+      <button class="language" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+      <a class="github-link" href="https://github.com/OutMonLaws/J.A.R.V.I.S-PC" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">ПЕРСОНАЛЬНЫЙ DESKTOP-АССИСТЕНТ</span></div>
+        <h1 data-i18n="hero_title">Ваш компьютер.<br><em>Ваши правила.</em></h1>
+        <p class="hero-lead" data-i18n="hero_lead">J.A.R.V.I.S. объединяет голосовое взаимодействие и инструменты Windows в одном рабочем пространстве.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#download"><span data-i18n="get_started">Открыть загрузки</span><span>↗</span></a>
+          <a class="button button-quiet" href="https://github.com/OutMonLaws/J.A.R.V.I.S-PC" target="_blank" rel="noreferrer"><span data-i18n="view_source">Исходный код</span><span>⌘</span></a>
+        </div>
+        <div class="hero-footnote"><span class="mono">WINDOWS DESKTOP</span><span class="dot-separator"></span><span data-i18n="project_status">Проект в активной разработке</span></div>
+      </div>
+      <div class="core-stage" aria-label="Abstract animated J.A.R.V.I.S. system core">
+        <div class="core-grid"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="core-ring"><div class="core-center"><div class="core-symbol">J<span>.</span></div></div></div>
+        <div class="core-cross cross-a"></div><div class="core-cross cross-b"></div>
+        <div class="telemetry telemetry-top"><span>CORE / 01</span><b>ONLINE CONCEPT</b></div>
+        <div class="telemetry telemetry-bottom"><span>INTERFACE</span><b>READY TO EVOLVE</b></div>
+        <div class="node node-one"></div><div class="node node-two"></div><div class="node node-three"></div>
+      </div>
+      <div class="hero-index mono">01 — INTRODUCTION</div>
+    </section>
+
+    <section class="capabilities section-wrap" id="capabilities">
+      <div class="section-heading"><div><div class="eyebrow">CAPABILITIES / 02</div><h2 data-i18n="cap_title">Инструменты, <em>собранные вместе.</em></h2></div><p data-i18n="cap_intro">Один интерфейс для взаимодействия с компьютером — без лишней сложности.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large"><div class="feature-top"><span class="feature-icon">◉</span><span class="mono">01 / VOICE</span></div><h3 data-i18n="voice_title">Голосовое взаимодействие</h3><p data-i18n="voice_text">Общайтесь с ассистентом голосом и используйте поддерживаемые голосовые команды.</p><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="feature-card"><div class="feature-top"><span class="feature-icon">⌁</span><span class="mono">02 / BROWSER</span></div><h3 data-i18n="browser_title">Управление браузером</h3><p data-i18n="browser_text">Работа с поддерживаемыми браузерами и поиском из единого интерфейса.</p><div class="browser-lines"><span></span><span></span><span></span></div></article>
+        <article class="feature-card"><div class="feature-top"><span class="feature-icon">▦</span><span class="mono">03 / PLUGINS</span></div><h3 data-i18n="plugins_title">Система плагинов</h3><p data-i18n="plugins_text">Расширяемая архитектура для дополнительных возможностей. Выполнение плагинов ограничено защитными проверками.</p><div class="plugin-nodes"><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="feature-card feature-wide"><div class="feature-top"><span class="feature-icon">⌗</span><span class="mono">04 / CONTROL</span></div><h3 data-i18n="control_title">Настройки под ваш сценарий</h3><p data-i18n="control_text">Выбирайте доступные устройства ввода и параметры взаимодействия в настройках приложения.</p><div class="settings-preview"><span>INPUT DEVICE</span><b>Default microphone</b><span class="settings-check">✓</span></div></article>
+      </div>
+    </section>
+
+    <section class="architecture section-wrap" id="architecture">
+      <div class="architecture-panel">
+        <div class="architecture-copy"><div class="eyebrow">DESIGNED TO GROW / 03</div><h2 data-i18n="architecture_title">Не просто интерфейс.<br><em>Основа для развития.</em></h2><p data-i18n="architecture_text">J.A.R.V.I.S. развивается итеративно: сначала надёжность базовых сценариев, затем новые возможности и дальнейшее усиление защиты.</p><a class="text-link" href="https://github.com/OutMonLaws/J.A.R.V.I.S-PC" target="_blank" rel="noreferrer"><span data-i18n="follow_dev">Следить за разработкой</span> ↗</a></div>
+        <div class="architecture-visual"><div class="stack-layer layer-one"><span>INTERFACE</span><b>01</b></div><div class="stack-layer layer-two"><span>CORE SERVICES</span><b>02</b></div><div class="stack-layer layer-three"><span>INTEGRATIONS</span><b>03</b></div><div class="stack-layer layer-four"><span>SECURITY BOUNDARIES</span><b>04</b></div><div class="stack-caption mono">MODULAR SYSTEM / CONCEPT</div></div>
+      </div>
+    </section>
+
+    <section class="security section-wrap" id="security">
+      <div class="security-mark"><span>⌑</span><div class="security-orbit"></div></div>
+      <div class="security-copy"><div class="eyebrow">SECURITY / 04</div><h2 data-i18n="security_title">Безопасность —<br><em>часть разработки.</em></h2><p data-i18n="security_text">Мы уделяем внимание стабильности, проверке изменений и ограничению потенциально опасных операций. Проект находится в разработке: не рассматривайте текущую beta-версию как сертифицированное или полностью защищённое ПО.</p><a class="text-link" href="https://github.com/OutMonLaws/J.A.R.V.I.S-PC" target="_blank" rel="noreferrer"><span data-i18n="security_details">Код и история изменений</span> ↗</a></div>
+    </section>
+
+    <section class="download section-wrap" id="download">
+      <div class="download-panel"><div class="download-copy"><div class="eyebrow">GET J.A.R.V.I.S. / 05</div><h2 data-i18n="download_title">Готовы познакомиться?</h2><p data-i18n="download_text">Откройте страницу релизов проекта, чтобы проверить наличие актуальной сборки и заметки к версии.</p><a class="button button-primary" href="https://github.com/OutMonLaws/J.A.R.V.I.S-PC/releases" target="_blank" rel="noreferrer"><span data-i18n="open_releases">Открыть релизы</span><span>↗</span></a><p class="download-note" data-i18n="download_note">Если релизов пока нет, следите за обновлениями в репозитории.</p></div><div class="download-side"><div class="download-orb"><span>J.</span></div><div class="download-meta"><span>PLATFORM</span><b>WINDOWS</b><span>CHANNEL</span><b>BETA / DEVELOPMENT</b><span>SOURCE</span><b>GITHUB</b></div></div></div>
+    </section>
+  </main>
+  <footer class="footer section-wrap"><a class="brand footer-brand" href="#home"><img src="assets/jarvis-mark.svg" alt="" width="28" height="28"><span>J.A.R.V.I.S.<small>DESKTOP ASSISTANT</small></span></a><p data-i18n="footer_note">Независимый программный проект. Название и визуальный стиль не подразумевают аффилированности с другими брендами.</p><div class="footer-bottom"><span>© <span id="year"></span> J.A.R.V.I.S. PROJECT</span><a href="https://github.com/OutMonLaws/J.A.R.V.I.S-PC" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="#home" data-i18n="back_top">Наверх ↑</a></div></footer>
+</body>
+</html>
