@@ -62,7 +62,7 @@ const translations={ru:{nav_features:"Возможности",nav_system:"Сис
  const panel=document.getElementById("install-counter");
  const value=document.getElementById("install-count");
  if(!API_BASE_URL||!panel||!value) return;
- fetch(API_BASE_URL.replace(/\\/$/,"")+"/count",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"})
+ fetch((API_BASE_URL.endsWith("/")?API_BASE_URL.slice(0,-1):API_BASE_URL)+"/count",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error("counter unavailable");return r.json()})
   .then(data=>{if(!Number.isSafeInteger(data.count)||data.count<0)throw new Error("invalid counter response");value.textContent=new Intl.NumberFormat(document.documentElement.lang||"ru").format(data.count);panel.hidden=false})
   .catch(()=>{panel.hidden=true});
