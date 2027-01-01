@@ -11,3 +11,5 @@
 .plugin-code-label{font:9px var(--mono);letter-spacing:.1em;color:#7fc9ee;margin:12px 0 5px}
 .plugin-guide pre{overflow-x:auto;margin:0;padding:12px;background:#080e16;border:1px solid #26394b;color:#d5e9f8;font:9px/1.65 var(--mono);white-space:pre}
 .plugin-guide-note{margin-top:13px!important;color:#8296aa}
+
+.plugin-guide-link{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:14px 15px;border:1px solid #3b6b85;background:#102131;color:#a8e5ff;text-decoration:none;transition:background .2s,border-color .2s}.plugin-guide-link:hover{background:#173149;border-color:#76c9ed}.plugin-guide-link b,.plugin-guide-link small{display:block}.plugin-guide-link b{font-size:12px}.plugin-guide-link small{margin-top:5px;color:#91a7ba;font-size:10px;line-height:1.5}.plugin-guide-link>span:last-child{font-size:20px}
