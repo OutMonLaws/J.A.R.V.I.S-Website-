@@ -28,9 +28,9 @@ const translations={ru:{nav_features:"Возможности",nav_system:"Сис
    const projected=[];
    for(const p of points){
      const x=p.x*ca-p.z*sa,z0=p.x*sa+p.z*ca;
-     const y=p.y*ct-z0*st,z=y=p.y*st+z0*ct;
+     const yy=p.y*ct-z0*st,z=p.y*st+z0*ct;
      const depth=(z+1)/2;
-     projected.push({x:cx+x*rad,y:cy-y*rad,z,size:p.size,depth});
+     projected.push({x:cx+x*rad,y:cy-yy*rad,z,size:p.size,depth});
    }
    projected.sort((a,b)=>a.z-b.z);
    for(const p of projected){
